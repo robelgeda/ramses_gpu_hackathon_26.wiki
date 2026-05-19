@@ -1,0 +1,308 @@
+Welcome to the ramses_gpu_hackathon_26 wiki!
+Ramses Wikicurrently the default resolution is 1024^3 (levelmax=10), but I’d recommend levelmax=8 (256^3) for rapid testing (shift levelmin by equal amount (e.g. levelmin=6 for sedov3d_amr. 
+
+# Ramses Wiki
+## Test Problems 
+
+1. `sedov3d_amr`  - tests hydro + AMR
+
+```
+This namelist contains various input parameters for the sedov3d test.
+Compile for the GPU using:
+module load nvhpc/25.5
+make NDIM=3 COMPILER=NVHPC HYDRO=1
+Compile for the CPU using:
+module load openmpi/gcc/4.1.8
+make NDIM=3 MPI=1 HYDRO=1
+
+&RUN_PARAMS
+hydro=.true.
+ncontrol=1
+nrestart=0
+nremap=0
+nsubcycle=10*1
+verbose=.false.
+nsuperoct=2
+verbose=.false.
+/
+
+&AMR_PARAMS
+levelmin=8
+levelmax=10
+ngridmax=24000000
+ncachemax=4000000
+nexpand=1
+boxlen=0.5
+/
+
+&INIT_PARAMS
+nregion=2
+region_type(1)='square'
+region_type(2)='point'
+x_center=0.5,0.0
+y_center=0.5,0.0
+z_center=0.5,0.0
+length_x=10.0,1.0
+length_y=10.0,1.0
+length_z=10.0,1.0
+exp_region=10.0,10.0
+d_region=1.0,0.0
+u_region=0.0,0.0
+v_region=0.0,0.0
+w_region=0.0,0.0
+p_region=1e-5,0.4
+/
+
+&OUTPUT_PARAMS
+tout=2e-3,2e-2,5e-2
+/
+
+&HYDRO_PARAMS
+gamma=1.4
+courant_factor=0.8
+slope_type=1
+riemann='llf'
+/
+
+&REFINE_PARAMS
+interpol_var=0
+interpol_type=0
+err_grad_p=0.1
+/
+```
+
+2. `sedov3d_unigrid`  - tests hydro
+
+```
+This namelist contains various input parameters for the sedov3d test.
+Compile for the GPU using:
+module load nvhpc/25.5
+make NDIM=3 COMPILER=NVHPC HYDRO=1
+Compile for the CPU using:
+module load openmpi/gcc/4.1.8
+make NDIM=3 MPI=1 HYDRO=1
+
+&RUN_PARAMS
+hydro=.true.
+ncontrol=1
+nrestart=0
+nremap=0
+nsubcycle=10*1
+verbose=.false.
+nstepmax=10
+nsuperoct=2
+/
+
+&AMR_PARAMS
+levelmin=10
+levelmax=10
+ngridmax=138000000
+ncachemax=60000
+nexpand=1
+boxlen=0.5
+/
+
+&INIT_PARAMS
+nregion=2
+region_type(1)='square'
+region_type(2)='point'
+x_center=0.5,0.0
+y_center=0.5,0.0
+z_center=0.5,0.0
+length_x=10.0,1.0
+length_y=10.0,1.0
+length_z=10.0,1.0
+exp_region=10.0,10.0
+d_region=1.0,0.0
+u_region=0.0,0.0
+v_region=0.0,0.0
+w_region=0.0,0.0
+p_region=1e-5,0.4
+/
+
+&OUTPUT_PARAMS
+foutput=0
+tout=1.0
+/
+
+&HYDRO_PARAMS
+gamma=1.4
+courant_factor=0.8
+slope_type=1
+riemann='llf'
+/
+
+&REFINE_PARAMS
+interpol_var=0
+interpol_type=0
+err_grad_p=0.1
+/
+```
+
+3. `coeur_amr`  -tests hydro + AMR + self-gravity
+
+```
+This is the RAMSES parameter file for 3D core collapse test.
+Compile the code for the CPU with:
+module load openmpi/gcc/4.1.8
+make NDIM=3 MPI=1 GRAV=1 HYDRO=1 UNITS=COEUR INIT=COEUR
+Compile the code for the GPU with:
+module load nvhpc/25.5
+make NDIM=3 COMPILER=NVHPC GRAV=1 HYDRO=1 UNITS=COEUR INIT=COEUR
+
+&RUN_PARAMS 
+hydro=.true.
+poisson=.true.
+ncontrol=1
+nsubcycle=1,1,10*2,
+nrestart=0
+nsuperoct=0
+verbose=.false.
+/
+
+&AMR_PARAMS
+levelmin=7
+levelmax=16
+ngridmax=8000000
+ncachemax=2000000
+nexpand=10*6
+boxlen=1.0
+/
+
+&INIT_PARAMS
+/
+
+&OUTPUT_PARAMS
+delta_tout = 0.1
+tend = 5.6
+/
+
+&HYDRO_PARAMS
+gamma=1.6666667
+courant_factor=0.8
+slope_type=1
+riemann='hllc'
+/
+
+&COOLING_PARAMS
+isothermal=.true.
+eos_type=3
+eos_T2=4.29
+eos_nH=1d10
+eos_index=2.0
+/
+
+&REFINE_PARAMS
+jeans_refine=10*6.
+interpol_var=0
+interpol_type=0
+/
+
+&POISSON_PARAMS
+gravity_type=0
+epsilon=1.d-4
+fast_solver=.true.
+/
+```
+
+4. `coeur_unigrid`  -tests hydro+ self-gravity
+
+```
+This is the RAMSES parameter file for 3D core collapse test.
+Compile the code for the CPU with:
+module load openmpi/gcc/4.1.8
+make NDIM=3 MPI=1 GRAV=1 HYDRO=1 UNITS=COEUR INIT=COEUR
+Compile the code for the GPU with:
+module load nvhpc/25.5
+make NDIM=3 COMPILER=NVHPC GRAV=1 HYDRO=1 UNITS=COEUR INIT=COEUR
+
+&RUN_PARAMS 
+hydro=.true.
+poisson=.true.
+ncontrol=1
+nsubcycle=1,1,10*2,
+nrestart=0
+nsuperoct=0
+verbose=.false.
+/
+
+&AMR_PARAMS
+levelmin=8
+levelmax=8
+ngridmax=8000000
+ncachemax=2000000
+nexpand=10*6
+boxlen=1.0
+/
+
+&INIT_PARAMS
+/
+
+&OUTPUT_PARAMS
+delta_tout = 10.0
+tend = 100.0
+/
+
+&HYDRO_PARAMS
+gamma=1.6666667
+courant_factor=0.8
+slope_type=1
+riemann='hllc'
+/
+
+&COOLING_PARAMS
+isothermal=.true.
+eos_type=3
+eos_T2=4.29
+eos_nH=1d10
+eos_index=2.0
+/
+
+&REFINE_PARAMS
+jeans_refine=10*6.
+interpol_var=0
+interpol_type=0
+/
+
+&POISSON_PARAMS
+gravity_type=0
+epsilon=1.d-4
+fast_solver=.true.
+/
+```
+
+### Running test problems
+
+Don’t forget, you need to load in nvhpc module first before compilation
+`module load nvhpc/X`
+
+compile using make according to instructions at the top of .nml file test problem
+→ for sedov3d: `make NDIM=3 NPRE=4 HYDRO=1 COMPILER=NVHPC`
+→ for coeur: `make NDIM=3 NPRE=4 HYDRO=1 GRAV=1 COMPILER=NVHPC UNITS=COEUR INIT=COEUR`
+
+note: NPRE=4 sets single precision, if NPRE is not set, double precision is assumed and 1024^3 grids cannot fit in memory.
+
+once executable has been built, running can be done with slurm. The slurm script below will be sufficient to run all 4 test problems with the above compilation. The namelist file will include params for amr vs unigrid and resolution.
+
+```
+#!/bin/bash -l
+#SBATCH --job-name=sedov3d
+#SBATCH --time=01:00:00
+#SBATCH --mem-per-cpu=100G
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=gpu80
+
+module purge
+module load nvhpc/25.5 #load in the nvhpc module
+
+./ramses3d sedov3d_amr.nml > run.log
+```
+
+## List of profiling tools
+
+
+
+
+
+
+
