@@ -6,9 +6,6 @@ Ramses Wikicurrently the default resolution is `1024^3` (`levelmax=10`), but Iâ€
 ## Useful links:
 
 - Notes from last year's hackathon (useful links in there too!): https://github.com/robelgeda/ramses_gpu_hackathon_25
-
-### Ramses Repo
-
 - GPU version ("`mini-ramses`"): https://bitbucket.org/rteyssie/mini-ramses/src/develop/
 - Main `ramses` repo: https://github.com/ramses-organisation/ramses
 
