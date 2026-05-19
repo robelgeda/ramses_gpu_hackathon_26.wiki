@@ -1,7 +1,18 @@
+# Ramses Hackathon Wiki
+
 Welcome to the ramses_gpu_hackathon_26 wiki!
 Ramses Wikicurrently the default resolution is `1024^3` (`levelmax=10`), but I’d recommend `levelmax=8` (`256^3`) for rapid testing (shift `levelmin` by equal amount (e.g. `levelmin=6` for `sedov3d_amr`). 
 
-# Ramses Wiki
+## Useful links:
+
+- Notes from last year's hackathon (useful links in there too!): https://github.com/robelgeda/ramses_gpu_hackathon_25
+
+### Ramses Repo
+
+- GPU version ("`mini-ramses`"): https://bitbucket.org/rteyssie/mini-ramses/src/develop/
+- Main `ramses` repo: https://github.com/ramses-organisation/ramses
+
+
 ## Test Problems 
 
 1. `sedov3d_amr`  - tests hydro + AMR
