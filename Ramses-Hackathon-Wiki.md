@@ -25,6 +25,35 @@ Some useful information about using PU GPU can be found:
 - https://github.com/PrincetonUniversity/gpu_programming_intro/tree/master/03_your_first_gpu_job
 - https://researchcomputing.princeton.edu/support/knowledge-base/slurm#gpus
 
+
+### Running test problems
+
+Don’t forget, you need to load in nvhpc module first before compilation
+`module load nvhpc/X`
+
+compile using make according to instructions at the top of .nml file test problem
+→ for sedov3d: `make NDIM=3 NPRE=4 HYDRO=1 COMPILER=NVHPC`
+→ for coeur: `make NDIM=3 NPRE=4 HYDRO=1 GRAV=1 COMPILER=NVHPC UNITS=COEUR INIT=COEUR`
+
+note: NPRE=4 sets single precision, if NPRE is not set, double precision is assumed and 1024^3 grids cannot fit in memory.
+
+once executable has been built, running can be done with slurm. The slurm script below will be sufficient to run all 4 test problems with the above compilation. The namelist file will include params for amr vs unigrid and resolution.
+
+```
+#!/bin/bash -l
+#SBATCH --job-name=sedov3d
+#SBATCH --time=01:00:00
+#SBATCH --mem-per-cpu=100G
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=gpu80
+
+module purge
+module load nvhpc/25.5 #load in the nvhpc module
+
+./ramses3d sedov3d_amr.nml > run.log
+```
+
+
 ### To run on Della:
 - You must log on `della-gpu`
 - `module load nvhpc-hpcx-cuda12/25.5`
@@ -382,33 +411,6 @@ gravity_type=0
 epsilon=1.d-4
 fast_solver=.true.
 /
-```
-
-### Running test problems
-
-Don’t forget, you need to load in nvhpc module first before compilation
-`module load nvhpc/X`
-
-compile using make according to instructions at the top of .nml file test problem
-→ for sedov3d: `make NDIM=3 NPRE=4 HYDRO=1 COMPILER=NVHPC`
-→ for coeur: `make NDIM=3 NPRE=4 HYDRO=1 GRAV=1 COMPILER=NVHPC UNITS=COEUR INIT=COEUR`
-
-note: NPRE=4 sets single precision, if NPRE is not set, double precision is assumed and 1024^3 grids cannot fit in memory.
-
-once executable has been built, running can be done with slurm. The slurm script below will be sufficient to run all 4 test problems with the above compilation. The namelist file will include params for amr vs unigrid and resolution.
-
-```
-#!/bin/bash -l
-#SBATCH --job-name=sedov3d
-#SBATCH --time=01:00:00
-#SBATCH --mem-per-cpu=100G
-#SBATCH --gres=gpu:1
-#SBATCH --constraint=gpu80
-
-module purge
-module load nvhpc/25.5 #load in the nvhpc module
-
-./ramses3d sedov3d_amr.nml > run.log
 ```
 
 ## List of profiling tools
