@@ -1,4 +1,3 @@
-# Ramses Hackathon Wiki
 
 Welcome to the ramses_gpu_hackathon_26 wiki!
 Ramses Wikicurrently the default resolution is `1024^3` (`levelmax=10`), but I’d recommend `levelmax=8` (`256^3`) for rapid testing (shift `levelmin` by equal amount (e.g. `levelmin=6` for `sedov3d_amr`). 
