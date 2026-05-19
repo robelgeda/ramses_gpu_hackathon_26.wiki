@@ -10,13 +10,7 @@ Ramses Wikicurrently the default resolution is `1024^3` (`levelmax=10`), but Iâ€
 - Main `ramses` repo: https://github.com/ramses-organisation/ramses
 
 
-## Installation
-You have to use the develop branch.
-
-To compile: `make NDIM=3 COMPILER=NVHPC PATCH=../gpu`
-
-
-## Running 
+## Installation and Running 
 > **_NOTE:_**
 For PU-NVIDIA Open Hackathon: We will have reserved GPU nodes on Della and Stellar beginning June 4 2025. Use the Slurm directive below to access these nodes: `#SBATCH --reservation=openhack`
 
