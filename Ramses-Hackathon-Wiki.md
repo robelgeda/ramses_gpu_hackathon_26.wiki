@@ -25,8 +25,8 @@ Don’t forget, you need to load in nvhpc module first before compilation
 `module load nvhpc/X`
 
 compile using make according to instructions at the top of .nml file test problem
-→ for sedov3d: `make NDIM=3 NPRE=4 HYDRO=1 COMPILER=NVHPC`
-→ for coeur: `make NDIM=3 NPRE=4 HYDRO=1 GRAV=1 COMPILER=NVHPC UNITS=COEUR INIT=COEUR`
+* → for sedov3d: `make NDIM=3 NPRE=4 HYDRO=1 COMPILER=NVHPC`
+* → for coeur: `make NDIM=3 NPRE=4 HYDRO=1 GRAV=1 COMPILER=NVHPC UNITS=COEUR INIT=COEUR`
 
 note: NPRE=4 sets single precision, if NPRE is not set, double precision is assumed and 1024^3 grids cannot fit in memory.
 
@@ -319,9 +319,9 @@ fast_solver=.true.
 
 ## List of profiling tools
 
-NVIDIA Nsight Systems -> Quick investigation of how long each kernel is taking 
-NVIDIA Nsight Compute -> Deep dive investigation of specific kernels (dramatically slows down the code, runs every kernel like 10 times to profile it)
-NVIDIA Nsight Copilot -> LLM tool in Nsight Compute that help digest the information
+* NVIDIA Nsight Systems -> Quick investigation of how long each kernel is taking 
+* NVIDIA Nsight Compute -> Deep dive investigation of specific kernels (dramatically slows down the code, runs every kernel like 10 times to profile it)
+* NVIDIA Nsight Copilot -> LLM tool in Nsight Compute that help digest the information
 
 
 
