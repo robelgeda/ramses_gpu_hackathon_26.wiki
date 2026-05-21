@@ -144,4 +144,4 @@ Apply the changes incrementally, re‑profile with Nsight Compute after each ste
 
 ## Screenshot of NVIDIA Nsight Compute
 
-<img width="1512" height="902" alt="Screenshot 2026-05-21 at 11 21 43 AM" src="https://github.com/user-attachments/assets/0f9f1e93-d3c7-414f-a65c-1077eaba4405" />
+<img width="1200" height="720" alt="Screenshot 2026-05-21 at 11 21 43 AM" src="https://github.com/user-attachments/assets/0f9f1e93-d3c7-414f-a65c-1077eaba4405" />
