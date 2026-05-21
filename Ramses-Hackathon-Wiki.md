@@ -319,6 +319,10 @@ fast_solver=.true.
 
 ## List of profiling tools
 
+NVIDIA Nsight Systems -> Quick investigation of how long each kernel is taking 
+NVIDIA Nsight Compute -> Deep dive investigation of specific kernels (dramatically slows down the code, runs every kernel like 10 times to profile it)
+NVIDIA Nsight Copilot -> LLM tool in Nsight Compute that help digest the information
+
 
 
 
