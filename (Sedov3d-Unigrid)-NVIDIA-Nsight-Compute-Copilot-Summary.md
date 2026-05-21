@@ -141,3 +141,7 @@ Add `__launch_bounds__(256, 16)` before the kernel definition if you keep 256‑
 * **Memory bound** → coalesce loads, use vector types, align data, employ shared‑memory tiling or kernel fusion.
 
 Apply the changes incrementally, re‑profile with Nsight Compute after each step, and you should see the runtime shrink toward the theoretical speed‑ups reported in the report. Happy optimizing!
+
+## Screenshot of NVIDIA Nsight Compute
+
+<img width="1512" height="902" alt="Screenshot 2026-05-21 at 11 21 43 AM" src="https://github.com/user-attachments/assets/0f9f1e93-d3c7-414f-a65c-1077eaba4405" />
