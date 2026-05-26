@@ -11,7 +11,7 @@ Ramses Wikicurrently the default resolution is `1024^3` (`levelmax=10`), but Iâ€
 
 ## Installation and Running 
 > **_NOTE:_**
-For PU-NVIDIA Open Hackathon: We will have reserved GPU nodes on Della and Stellar beginning June 4 2025. Use the Slurm directive below to access these nodes: `#SBATCH --reservation=openhack`
+For PU-NVIDIA Open Hackathon: We will have reserved GPU nodes on Della and Stellar beginning May 26 2026. Use the Slurm directive below to access these nodes: `#SBATCH --reservation=openhack`
 
 Some useful information about using PU GPU can be found:
 
