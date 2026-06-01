@@ -317,6 +317,57 @@ fast_solver=.true.
 /
 ```
 
+5. Dark Matter Only - N-body Cosmological Simulation with Periodic Boundary Conditions
+
+you need to compile with `make NDIM=3 GRAV=1 HYDRO=0 UNITS=COSMO COMPILER=NVHPC NPRE=4` to do a single precision cosmo simulation. Once compiled you can download the initial conditions directory `ics_ramses` which will contain the initial conditions for all the particles which is read in from the namelist file. 128^3 particle simulation on single precision should run in under a minute. 
+
+```
+This namelist performs a cosmological simulation with dark matter only.
+You need a grafic file for the initial conditions. You can download one
+easily by executing in the command line the following script:
+./utils/scripts/load_cosmo_ic.sh
+To compile the code with MPI, type in the command line:
+make NDIM=3 MPI=1 UNITS=COSMO GRAV=1 HYDRO=0
+
+&RUN_PARAMS
+cosmo=.true.
+pic=.true.
+poisson=.true.
+hydro=.false.
+nrestart=0
+nsubcycle=1,1,2
+ncontrol=1
+verbose=.false.
+/
+
+&OUTPUT_PARAMS
+delta_aout=0.5
+aend=1.0
+/
+
+&INIT_PARAMS
+filetype='grafic'
+initfile(1)='ics_ramses'
+/
+
+&AMR_PARAMS
+levelmin=7
+levelmax=15
+ngridmax=3000000
+npartmax=4000000
+ncachemax=2000000
+nexpand=1,
+/
+
+&POISSON_PARAMS
+epsilon=1.d-4
+/
+
+&REFINE_PARAMS
+m_refine=10*8.,
+/
+```
+
 ## List of profiling tools
 
 * NVIDIA Nsight Systems -> Quick investigation of how long each kernel is taking 
