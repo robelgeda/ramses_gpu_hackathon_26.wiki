@@ -75,7 +75,7 @@ m_refine=10*8.,
 
 This runs a cosmological simulation of 128^3 dark matter particles in a box size of ~150 comoving Megaparsecs (which means by the end of the simulation the box width corresponds to 450 million light years today!). The duration of the simulation corresponds to 13 billion years too. The more particles you have the higher the resolution you can achieve in the structure that forms, similarly the smaller the box the higher resolution of structures you can resolve so the name of the game for research is always a compromise between box size and number of particles to simulate what you want. 
 
-Credit Eric Moseley for this projected visualization of the matter in the box. You can see the cosmic web, for reference the size of the Milky Way galaxy is comparable to the size of a pixel in this image.
+Credit Eric Moseley for this projected visualization of the matter in the box. You can see the cosmic web, for reference the size of the Milky Way galaxy is smaller than the width of a pixel in this image.
 
 <img width="985" height="874" alt="Screenshot 2026-06-02 at 9 00 33 AM" src="https://github.com/user-attachments/assets/2039978f-2a99-4212-aafd-d5c7f9b255cb" />
 
